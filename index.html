@@ -1,139 +1,784 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b12">
-<title>FG Music</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a12">
+<title>FG Music V3</title>
+
 <style>
-:root{color-scheme:dark;--bg:#080a11;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.11);--muted:#a6a9b8;--text:#f7f7fb;--accent:#a78bfa;--accent2:#67e8f9}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 15% 0%,#28204a 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#123044 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:115px}
-button,input{font:inherit}
-button{cursor:pointer;color:inherit;border:0}
-.app{max-width:900px;margin:auto;padding:22px 18px 30px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:23px;letter-spacing:-.7px}
-.logo{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#c4b5fd,#67e8f9);color:#111827;font-size:20px;box-shadow:0 8px 28px #8b5cf655}
-.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px}
-h1{font-size:clamp(27px,6vw,38px);line-height:1.08;letter-spacing:-1.1px;margin:0 0 8px}
-p.sub{color:var(--muted);margin:0 0 20px}
-.searchbar{display:flex;gap:9px;padding:8px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.09);backdrop-filter:blur(22px);box-shadow:0 12px 40px #0003}
-.searchbar input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:8px 10px}
-.searchbar input::placeholder{color:#9296a8}
-.primary{background:linear-gradient(120deg,#a78bfa,#67e8f9);color:#111827;font-weight:800;border-radius:14px;padding:10px 16px}
-.tabs{display:flex;gap:8px;overflow:auto;margin:20px 0 22px}
-.tab{white-space:nowrap;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted)}
-.tab.active{background:#c4b5fd;color:#171326;border-color:transparent;font-weight:750}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}
-.sectionhead h2{font-size:18px;margin:0}
-.hint{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}
-.track{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;min-width:0;backdrop-filter:blur(18px)}
-.cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:linear-gradient(135deg,#352c5c,#174252)}
-.tracktitle{font-weight:750;margin:9px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.artist{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.trackactions{display:flex;gap:7px;margin-top:10px}
-.smallbtn{flex:1;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:11px;padding:8px 5px;font-size:13px}
-.smallbtn.play{background:#c4b5fd;color:#171326;font-weight:800;border:0}
-.empty{padding:26px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
-.notice{color:var(--muted);font-size:12px;margin-top:15px}
-.player{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(12,14,24,.88);backdrop-filter:blur(26px);border-top:1px solid var(--line)}
-.playerinner{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px}
-.nowcover{width:48px;height:48px;border-radius:11px;object-fit:cover;background:#28233d}
-.nowmeta{min-width:0;flex:1}
-.nowtitle{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nowartist{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.controls{display:flex;align-items:center;gap:12px}
-.control{background:transparent;font-size:22px;padding:5px}
-.control.main{width:42px;height:42px;border-radius:50%;background:#c4b5fd;color:#171326;font-size:18px}
-.progress{height:3px;background:#ffffff25;max-width:900px;margin:9px auto 0;border-radius:9px;overflow:hidden}
-.bar{height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#67e8f9)}
-@media(max-width:520px){.app{padding:18px 14px 25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.playerinner{gap:8px}.controls{gap:5px}.nowcover{width:43px;height:43px}}
+:root {
+  --bg: #090a12;
+  --glass: rgba(255,255,255,.075);
+  --border: rgba(255,255,255,.12);
+  --text: #fff;
+  --muted: #a5a5b5;
+  --purple: #b69cff;
+  --blue: #78e4f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, #35245c 0, transparent 38%),
+    radial-gradient(circle at 100% 35%, #123b4d 0, transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding-bottom: 130px;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  color: inherit;
+}
+
+.app {
+  width: min(100%, 950px);
+  margin: auto;
+  padding: 22px 18px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -.8px;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: #171324;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  font-size: 24px;
+}
+
+.version {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--glass);
+}
+
+h1 {
+  font-size: clamp(28px, 6vw, 40px);
+  letter-spacing: -1.3px;
+  line-height: 1.1;
+  margin: 0 0 9px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.search {
+  display: flex;
+  gap: 9px;
+  padding: 8px;
+  border-radius: 19px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  backdrop-filter: blur(25px);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  color: white;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.search input::placeholder {
+  color: #9999a9;
+}
+
+.search button {
+  border: 0;
+  border-radius: 13px;
+  padding: 10px 17px;
+  font-weight: 800;
+  color: #171324;
+  background: linear-gradient(120deg, var(--purple), var(--blue));
+}
+
+.tabs {
+  display: flex;
+  gap: 9px;
+  margin: 23px 0;
+  overflow-x: auto;
+}
+
+.tab {
+  white-space: nowrap;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--glass);
+  color: var(--muted);
+}
+
+.tab.active {
+  color: #171324;
+  background: var(--purple);
+  font-weight: 800;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 15px;
+}
+
+.heading h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+#count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 14px;
+}
+
+.track {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  transition: transform .2s ease;
+}
+
+.track:active {
+  transform: scale(.97);
+}
+
+.cover {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 13px;
+  background: #29243c;
+}
+
+.track-name {
+  margin-top: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.artist {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.action {
+  flex: 1;
+  padding: 9px 5px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.09);
+  font-size: 13px;
+}
+
+.action.play {
+  background: var(--purple);
+  color: #171324;
+  border: 0;
+  font-weight: 800;
+}
+
+.empty {
+  padding: 28px 15px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+}
+
+.message {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.player {
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 15px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(12,13,23,.91);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(28px);
+}
+
+.player-inner {
+  width: min(100%, 950px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-cover {
+  width: 49px;
+  height: 49px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #29243c;
+}
+
+.player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-title {
+  font-weight: 750;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.player-artist {
+  color: var(--muted);
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control {
+  border: 0;
+  background: transparent;
+  font-size: 23px;
+  padding: 5px;
+}
+
+.control.main {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  color: #171324;
+  background: var(--purple);
+  font-size: 18px;
+}
+
+.progress {
+  width: min(100%, 950px);
+  height: 3px;
+  margin: 10px auto 0;
+  background: #ffffff25;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--blue));
+}
+
+@media(max-width:520px) {
+  .app {
+    padding: 18px 14px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .controls {
+    gap: 3px;
+  }
+
+  .player-cover {
+    width: 43px;
+    height: 43px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <main class="app">
-<header class="top"><div class="brand"><div class="logo">♫</div>FG Music</div><div class="pill">Sua música, seu estilo</div></header>
+
+<header>
+  <div class="brand">
+    <div class="logo">♫</div>
+    FG Music
+  </div>
+  <div class="version">VERSION 3.0</div>
+</header>
+
 <h1>O que você quer ouvir?</h1>
-<p class="sub">Pesquise músicas, artistas e álbuns.</p>
-<form class="searchbar" id="searchForm"><input id="query" type="search" placeholder="Buscar música ou artista..." autocomplete="off"><button class="primary" type="submit">Buscar</button></form>
-<nav class="tabs" aria-label="Biblioteca">
-<button class="tab active" data-view="search">Descobrir</button><button class="tab" data-view="favorites">Favoritos</button><button class="tab" data-view="recent">Recentes</button>
+<p class="subtitle">Sua música, seu estilo.</p>
+
+<form class="search" id="searchForm">
+  <input id="query" type="search"
+    placeholder="Buscar música ou artista..."
+    autocomplete="off">
+  <button type="submit">Buscar</button>
+</form>
+
+<nav class="tabs">
+  <button class="tab active" data-view="search">Descobrir</button>
+  <button class="tab" data-view="favorites">Favoritos</button>
+  <button class="tab" data-view="recent">Recentes</button>
 </nav>
-<div class="sectionhead"><h2 id="heading">Descobrir músicas</h2><span class="hint" id="count"></span></div>
-<div id="results"><div class="empty">Pesquise um artista ou uma música para começar 🎧</div></div>
-<p class="notice">As reproduções disponíveis nesta versão são prévias autorizadas fornecidas pelo catálogo do iTunes (geralmente até 30 segundos). É necessária uma conexão com a internet.</p>
-</main>
-<footer class="player">
-<div class="playerinner">
-<img class="nowcover" id="nowCover" alt="" src="">
-<div class="nowmeta"><div class="nowtitle" id="nowTitle">FG Music</div><div class="nowartist" id="nowArtist">Escolha uma música</div></div>
-<div class="controls"><button class="control" id="prevBtn" aria-label="Anterior">‹</button><button class="control main" id="playBtn" aria-label="Reproduzir">▶</button><button class="control" id="nextBtn" aria-label="Próxima">›</button></div>
+
+<div class="heading">
+  <h2 id="heading">Descobrir músicas</h2>
+  <span id="count"></span>
 </div>
-<div class="progress"><div class="bar" id="progressBar"></div></div>
+
+<div id="results">
+  <div class="empty">
+    🎧<br><br>
+    Pesquise uma música ou artista para começar.
+  </div>
+</div>
+
+<p class="message">
+  As músicas disponíveis nesta versão são prévias do catálogo Apple,
+  geralmente de até 30 segundos.
+</p>
+
+</main>
+
+<footer class="player">
+  <div class="player-inner">
+    <img class="player-cover" id="playerCover" alt="">
+    <div class="player-info">
+      <div class="player-title" id="playerTitle">FG Music</div>
+      <div class="player-artist" id="playerArtist">Escolha uma música</div>
+    </div>
+    <div class="controls">
+      <button class="control" id="previous">‹</button>
+      <button class="control main" id="play">▶</button>
+      <button class="control" id="next">›</button>
+    </div>
+  </div>
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
 </footer>
+
 <audio id="audio" preload="none"></audio>
+
 <script>
-(() => {
-const $ = s => document.querySelector(s);
-const audio=$('#audio'), results=$('#results');
-let tracks=[], currentIndex=-1, view='search';
-let favorites=JSON.parse(localStorage.getItem('fg_favorites')||'[]');
-let recent=JSON.parse(localStorage.getItem('fg_recent')||'[]');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem('fg_favorites',JSON.stringify(favorites));localStorage.setItem('fg_recent',JSON.stringify(recent))}
-function showMessage(msg){results.innerHTML=`<div class="empty">${esc(msg)}</div>`}
-function render(list){
-if(!list.length){showMessage(view==='favorites'?'Você ainda não adicionou favoritos.':'Nenhuma música encontrada. Tente outro termo.');$('#count').textContent='';return}
-$('#count').textContent=`${list.length} resultado(s)`;
-results.innerHTML='<div class="grid">'+list.map((t,i)=>`<article class="track"><img class="cover" loading="lazy" src="${esc(t.artworkUrl100||'')}" alt=""><div class="tracktitle" title="${esc(t.trackName)}">${esc(t.trackName)}</div><div class="artist">${esc(t.artistName)}</div><div class="trackactions"><button class="smallbtn play" data-play="${i}">▶ Ouvir</button><button class="smallbtn" data-fav="${esc(t.trackId)}" aria-label="Favoritar">${favorites.some(x=>x.trackId===t.trackId)?'♥':'♡'}</button></div></article>`).join('')+'</div>';
+"use strict";
+
+/* FG MUSIC V3 - CONFIGURAÇÕES */
+
+const $ = selector => document.querySelector(selector);
+
+const audio = $("#audio");
+const results = $("#results");
+
+let tracks = [];
+let queue = [];
+let currentIndex = -1;
+let currentView = "search";
+let searchTimer = null;
+
+function loadStorage(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch {
+    return [];
+  }
 }
-function setView(v){
-view=v;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
-$('#heading').textContent=v==='favorites'?'Seus favoritos':v==='recent'?'Tocadas recentemente':'Descobrir músicas';
-if(v==='favorites')render(favorites);else if(v==='recent')render(recent);else if(tracks.length)render(tracks);else showMessage('Pesquise um artista ou uma música para começar 🎧');
+
+let favorites = loadStorage("fg_v3_favorites");
+let recent = loadStorage("fg_v3_recent");
+
+function saveStorage() {
+  localStorage.setItem("fg_v3_favorites", JSON.stringify(favorites));
+  localStorage.setItem("fg_v3_recent", JSON.stringify(recent));
 }
-async function search(q){
-if(!q.trim())return;showMessage('Buscando músicas…');$('#count').textContent='';
-try{
-const url='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=song&limit=30&media=music';
-const response=await fetch(url);
-if(!response.ok)throw new Error('Falha no catálogo');
-const data=await response.json();tracks=(data.results||[]).filter(t=>t.previewUrl);
-view='search';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view==='search'));
-render(tracks);
-}catch(e){showMessage('Não foi possível buscar agora. Confira sua conexão e tente novamente.');}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
-function updatePlayer(){
-const t=tracks[currentIndex];if(!t)return;
-$('#nowCover').src=t.artworkUrl100||'';$('#nowTitle').textContent=t.trackName;$('#nowArtist').textContent=t.artistName;
-$('#playBtn').textContent=audio.paused?'▶':'Ⅱ';
+
+function showMessage(message) {
+  results.innerHTML =
+    `<div class="empty">${escapeHTML(message)}</div>`;
+  $("#count").textContent = "";
 }
-function playAt(i){
-if(!tracks[i])return;currentIndex=i;const t=tracks[i];
-audio.src=t.previewUrl;
-audio.play().then(()=>{recent=[t,...recent.filter(x=>x.trackId!==t.trackId)].slice(0,30);save();updatePlayer()}).catch(()=>showMessage('Não foi possível reproduzir a prévia. Tente novamente.'));
-updatePlayer();
+
+/* EXIBIR MÚSICAS */
+
+function render(list) {
+  if (!list.length) {
+    showMessage(
+      currentView === "favorites"
+        ? "Você ainda não tem favoritos."
+        : currentView === "recent"
+        ? "Seu histórico está vazio."
+        : "Nenhuma música encontrada."
+    );
+    return;
+  }
+
+  $("#count").textContent = list.length + " músicas";
+
+  results.innerHTML = `
+    <div class="grid">
+      ${list.map((track, index) => `
+        <article class="track">
+          <img class="cover"
+            src="${escapeHTML(track.artworkUrl100 || "")}"
+            alt=""
+            loading="lazy">
+
+          <div class="track-name">
+            ${escapeHTML(track.trackName)}
+          </div>
+
+          <div class="artist">
+            ${escapeHTML(track.artistName)}
+          </div>
+
+          <div class="actions">
+            <button class="action play" data-play="${index}">
+              ▶ Ouvir
+            </button>
+
+            <button class="action" data-favorite="${escapeHTML(track.trackId)}">
+              ${favorites.some(item => item.trackId === track.trackId) ? "♥" : "♡"}
+            </button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+  `;
 }
-results.addEventListener('click',e=>{
-const p=e.target.closest('[data-play]');if(p){playAt(Number(p.dataset.play));return}
-const f=e.target.closest('[data-fav]');if(f){
-const t=tracks.find(x=>String(x.trackId)===f.dataset.fav);if(!t)return;
-favorites=favorites.some(x=>x.trackId===t.trackId)?favorites.filter(x=>x.trackId!==t.trackId):[t,...favorites];
-save();if(view==='favorites')render(favorites);else render(tracks);
+
+/* BUSCA DE MÚSICAS - JSONP */
+
+function searchMusic(term) {
+  const query = term.trim();
+
+  if (!query) {
+    showMessage("Digite o nome de uma música ou artista.");
+    return;
+  }
+
+  showMessage("Buscando músicas...");
+  $("#count").textContent = "";
+
+  if (searchTimer) {
+    clearTimeout(searchTimer);
+  }
+
+  const oldScript = document.getElementById("fgSearchScript");
+  if (oldScript) oldScript.remove();
+
+  const callback = "fgMusicCallback" + Date.now();
+
+  let completed = false;
+
+  function finish(message) {
+    if (completed) return;
+    completed = true;
+
+    delete window[callback];
+
+    const script = document.getElementById("fgSearchScript");
+    if (script) script.remove();
+
+    if (message) showMessage(message);
+  }
+
+  window[callback] = function(data) {
+    if (completed) return;
+
+    finish();
+
+    tracks = (data.results || []).filter(item => item.previewUrl);
+
+    currentView = "search";
+
+    document.querySelectorAll(".tab").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.view === "search"
+      );
+    });
+
+    $("#heading").textContent = "Descobrir músicas";
+
+    render(tracks);
+  };
+
+  const script = document.createElement("script");
+  script.id = "fgSearchScript";
+
+  script.src =
+    "https://itunes.apple.com/search?term=" +
+    encodeURIComponent(query) +
+    "&entity=song&limit=30&country=BR&callback=" +
+    encodeURIComponent(callback);
+
+  script.onerror = function() {
+    finish("Não foi possível acessar o catálogo. Tente novamente.");
+  };
+
+  searchTimer = setTimeout(() => {
+    finish("A busca demorou demais. Confira sua conexão e tente novamente.");
+  }, 15000);
+
+  const originalCallback = window[callback];
+
+  window[callback] = function(data) {
+    clearTimeout(searchTimer);
+    originalCallback(data);
+  };
+
+  document.body.appendChild(script);
 }
+
+/* NAVEGAÇÃO */
+
+function setView(view) {
+  currentView = view;
+
+  document.querySelectorAll(".tab").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.view === view
+    );
+  });
+
+  if (view === "favorites") {
+    $("#heading").textContent = "Seus favoritos";
+    render(favorites);
+  } else if (view === "recent") {
+    $("#heading").textContent = "Tocadas recentemente";
+    render(recent);
+  } else {
+    $("#heading").textContent = "Descobrir músicas";
+    render(tracks);
+  }
+}
+
+/* PLAYER */
+
+function updatePlayer() {
+  const track = queue[currentIndex];
+  if (!track) return;
+
+  $("#playerCover").src = track.artworkUrl100 || "";
+  $("#playerTitle").textContent = track.trackName;
+  $("#playerArtist").textContent = track.artistName;
+
+  $("#play").textContent = audio.paused ? "▶" : "Ⅱ";
+}
+
+function playTrack(index) {
+  if (!queue[index]) return;
+
+  currentIndex = index;
+
+  const track = queue[index];
+
+  audio.src = track.previewUrl;
+  audio.play()
+    .then(() => {
+      recent = [
+        track,
+        ...recent.filter(item => item.trackId !== track.trackId)
+      ].slice(0, 30);
+
+      saveStorage();
+      updatePlayer();
+    })
+    .catch(() => {
+      updatePlayer();
+      showMessage("Não foi possível reproduzir essa prévia.");
+    });
+
+  updatePlayer();
+}
+
+function nextTrack() {
+  if (currentIndex < queue.length - 1) {
+    playTrack(currentIndex + 1);
+  }
+}
+
+function previousTrack() {
+  if (currentIndex > 0) {
+    playTrack(currentIndex - 1);
+  }
+}
+
+/* EVENTOS DA LISTA */
+
+results.addEventListener("click", event => {
+  const playButton = event.target.closest("[data-play]");
+
+  if (playButton) {
+    const list =
+      currentView === "favorites" ? favorites :
+      currentView === "recent" ? recent :
+      tracks;
+
+    queue = list.slice();
+    playTrack(Number(playButton.dataset.play));
+    return;
+  }
+
+  const favoriteButton = event.target.closest("[data-favorite]");
+
+  if (favoriteButton) {
+    const id = Number(favoriteButton.dataset.favorite);
+
+    const list =
+      currentView === "favorites" ? favorites :
+      currentView === "recent" ? recent :
+      tracks;
+
+    const track = list.find(item => item.trackId === id);
+
+    if (!track) return;
+
+    const exists = favorites.some(item => item.trackId === id);
+
+    if (exists) {
+      favorites = favorites.filter(item => item.trackId !== id);
+    } else {
+      favorites = [track, ...favorites];
+    }
+
+    saveStorage();
+
+    if (currentView === "favorites") {
+      render(favorites);
+    } else if (currentView === "recent") {
+      render(recent);
+    } else {
+      render(tracks);
+    }
+  }
 });
-$('#searchForm').addEventListener('submit',e=>{e.preventDefault();search($('#query').value)});
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-$('#playBtn').addEventListener('click',()=>{if(!audio.src){if(tracks.length)playAt(0);return}if(audio.paused)audio.play().catch(()=>{});else audio.pause();updatePlayer()});
-$('#prevBtn').addEventListener('click',()=>playAt(Math.max(0,currentIndex-1)));
-$('#nextBtn').addEventListener('click',()=>playAt(Math.min(tracks.length-1,currentIndex+1)));
-audio.addEventListener('play',updatePlayer);audio.addEventListener('pause',updatePlayer);
-audio.addEventListener('timeupdate',()=>{$('#progressBar').style.width=(audio.duration?audio.currentTime/audio.duration*100:0)+'%'});
-audio.addEventListener('ended',()=>{if(currentIndex<tracks.length-1)playAt(currentIndex+1);else updatePlayer()});
-if(!navigator.onLine)$('#count').textContent='Sem conexão detectada pelo navegador';
-})();
+
+/* BOTÕES */
+
+$("#searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  searchMusic($("#query").value);
+});
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    setView(button.dataset.view);
+  });
+});
+
+$("#play").addEventListener("click", () => {
+  if (!audio.src) {
+    if (queue.length) playTrack(0);
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play().catch(() => {});
+  } else {
+    audio.pause();
+  }
+
+  updatePlayer();
+});
+
+$("#next").addEventListener("click", nextTrack);
+$("#previous").addEventListener("click", previousTrack);
+
+/* ATUALIZAÇÃO DO PLAYER */
+
+audio.addEventListener("play", updatePlayer);
+audio.addEventListener("pause", updatePlayer);
+
+audio.addEventListener("timeupdate", () => {
+  const percentage = audio.duration
+    ? (audio.currentTime / audio.duration) * 100
+    : 0;
+
+  $("#progressBar").style.width = percentage + "%";
+});
+
+audio.addEventListener("ended", nextTrack);
+
+/* INICIALIZAÇÃO */
+
+$("#heading").textContent = "Descobrir músicas";
+
 </script>
 </body>
 </html>
